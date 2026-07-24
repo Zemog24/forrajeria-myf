@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Forrajería MyF">
+<meta property="og:description" content="Delivery de alimento balanceado en Villa Elisa, abierto todos los días. Pedís por WhatsApp.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Forrajería MyF">
+<meta name="twitter:description" content="Delivery de alimento balanceado en Villa Elisa, abierto todos los días. Pedís por WhatsApp.">
+<title>Forrajería MyF | Delivery de alimento balanceado</title>
+<style>
+  :root {
+    --navy: #142E4C;
+    --navy-deep: #0C1E33;
+    --red: #D8341F;
+    --red-dark: #B02616;
+    --paper: #F3EEE3;
+    --paper-warm: #EAE2D0;
+    --ink: #1B2530;
+    --line: rgba(20,46,76,0.14);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Segoe UI', Verdana, Arial, sans-serif;
+    line-height: 1.5;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Arial Black', 'Segoe UI', sans-serif;
+    letter-spacing: -0.01em;
+    color: var(--navy-deep);
+  }
+
+  a { text-decoration: none; color: inherit; }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- HEADER ---------- */
+  header {
+    background: var(--navy-deep);
+    color: #fff;
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 3px solid var(--red);
+  }
+  header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-size: 22px;
+    font-weight: 900;
+    font-family: 'Arial Black', sans-serif;
+  }
+  .logo span { color: var(--red); }
+  .logo small {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    color: #b9c3cf;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  .header-cta {
+    background: var(--red);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .header-cta:hover { background: var(--red-dark); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    background: var(--navy-deep);
+    color: #fff;
+    padding: 64px 0 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    bottom: -80px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(216,52,31,0.35), transparent 70%);
+  }
+  .hero .wrap { position: relative; z-index: 2; }
+  .eyebrow {
+    display: inline-block;
+    background: rgba(216,52,31,0.16);
+    border: 1px solid var(--red);
+    color: #ff9a86;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    color: #fff;
+    font-size: clamp(32px, 5.5vw, 52px);
+    line-height: 1.05;
+    max-width: 720px;
+    margin-bottom: 18px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--red);
+  }
+  .hero p.lead {
+    font-size: 18px;
+    max-width: 540px;
+    color: #cdd6e0;
+    margin-bottom: 32px;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    padding: 15px 28px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary:hover { background: var(--red-dark); }
+  .btn-ghost {
+    border: 1px solid rgba(255,255,255,0.35);
+    color: #fff;
+    padding: 15px 24px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .btn-ghost:hover { border-color: #fff; }
+
+  .weight-strip {
+    margin-top: 44px;
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 24px;
+  }
+  .weight-strip div { font-size: 13px; color: #a9b4c1; }
+  .weight-strip strong {
+    display: block;
+    color: #fff;
+    font-size: 20px;
+    font-family: 'Arial Black', sans-serif;
+  }
+
+  /* ---------- SECTION HEADINGS ---------- */
+  .section { padding: 64px 0; }
+  .section-head { max-width: 620px; margin-bottom: 40px; }
+  .section-tag {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .section h2 { font-size: clamp(26px, 4vw, 36px); margin-bottom: 12px; }
+  .section p.desc { color: #4a5568; font-size: 16px; }
+
+  /* ---------- CATALOGO ---------- */
+  .catalog-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .catalog-tab {
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 2px solid var(--navy);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 14px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .catalog-tab.active {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  .brand-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+  }
+  .brand-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .brand-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(20,46,76,0.12);
+  }
+  .brand-photo {
+    aspect-ratio: 4/3;
+    background: var(--paper-warm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9aa4b0;
+    font-size: 12px;
+    text-align: center;
+    padding: 8px;
+  }
+  .brand-info { padding: 14px 16px 16px; }
+  .order-btn {
+    display: block;
+    text-align: center;
+    background: var(--navy);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px;
+    border-radius: 6px;
+    margin-top: 12px;
+  }
+  .order-btn:hover { background: var(--navy-deep); }
+
+  /* ---------- BOTÓN FLOTANTE DE WHATSAPP ---------- */
+  .float-wa {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #25D366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+    z-index: 60;
+    animation: wa-pulse 2.4s infinite;
+  }
+  @keyframes wa-pulse {
+    0% { box-shadow: 0 8px 22px rgba(0,0,0,0.28), 0 0 0 0 rgba(37,211,102,0.5); }
+    70% { box-shadow: 0 8px 22px rgba(0,0,0,0.28), 0 0 0 14px rgba(37,211,102,0); }
+    100% { box-shadow: 0 8px 22px rgba(0,0,0,0.28), 0 0 0 0 rgba(37,211,102,0); }
+  }
+  .brand-mark {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: var(--paper-warm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+  .brand-card strong {
+    display: block;
+    font-size: 14px;
+    color: var(--navy-deep);
+    margin-bottom: 2px;
+  }
+  .brand-card span {
+    font-size: 12px;
+    color: #7a8592;
+  }
+
+  .catalog-panel { display: none; }
+  .catalog-panel.active { display: block; }
+
+  /* ---------- COMO PEDIS ---------- */
+  .steps {
+    background: var(--paper-warm);
+  }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .step-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 28px 24px;
+    position: relative;
+  }
+  .step-num {
+    font-family: 'Arial Black', sans-serif;
+    font-size: 42px;
+    color: var(--red);
+    opacity: 0.85;
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+  .step-card h3 { font-size: 18px; margin-bottom: 8px; }
+  .step-card p { font-size: 14px; color: #55606c; }
+
+  /* ---------- ZONA ---------- */
+  .zone-box {
+    background: var(--navy-deep);
+    color: #fff;
+    border-radius: 12px;
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .zone-box h3 { color: #fff; font-size: 24px; margin-bottom: 8px; }
+  .zone-box p { color: #b9c3cf; font-size: 15px; max-width: 420px; }
+  .zone-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    display: inline-block;
+    margin-top: 14px;
+  }
+
+  /* ---------- FOOTER CTA ---------- */
+  .final-cta {
+    text-align: center;
+    padding: 72px 0;
+  }
+  .final-cta h2 { font-size: clamp(26px, 4vw, 38px); margin-bottom: 16px; }
+  .final-cta p { color: #55606c; margin-bottom: 28px; }
+
+  footer {
+    background: var(--navy-deep);
+    color: #8996a3;
+    padding: 28px 0;
+    font-size: 13px;
+    text-align: center;
+  }
+  footer strong { color: #fff; }
+
+  .placeholder-flag {
+    background: #FFF3CD;
+    border: 1px solid #E6C047;
+    color: #6B5500;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+  }
+
+  @media (max-width: 720px) {
+    .steps-grid { grid-template-columns: 1fr; }
+    .zone-box { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">
+      Forrajería<span>MyF</span>
+      <small>VILLA ELISA</small>
+    </div>
+    <a class="header-cta" href="#pedir" id="wa-header">Pedir por WhatsApp</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Delivery de alimento balanceado · Abierto todos los días</span>
+    <h1>La bolsa de 15kg la cargamos <em>nosotros.</em><br>Vos solo avisá qué necesita tu mascota.</h1>
+    <p class="lead">Pedís por WhatsApp, elegís la marca de siempre, y te lo llevamos a domicilio. Abrimos los 7 días, incluso los domingos, para que nunca te quedes sin alimento.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#" id="wa-hero">📲 Pedir por WhatsApp</a>
+      <a class="btn-ghost" href="#catalogo">Ver marcas disponibles</a>
+    </div>
+    <div class="weight-strip">
+      <div><strong>Delivery a domicilio</strong>pedís online y sumás un canal más a tu local de siempre</div>
+      <div><strong>Marcas líderes</strong>Purina, Whiskas, Eukanuba y más</div>
+      <div><strong>A domicilio</strong>vos no cargás nada</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="catalogo">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">Catálogo</span>
+      <h2>Las marcas que ya conocés, sin salir de casa</h2>
+      <p class="desc">Alimento balanceado para cada etapa: cachorro, adulto y senior. Decinos raza y edad por WhatsApp y te recomendamos la bolsa justa.</p>
+    </div>
+
+    <div class="catalog-tabs">
+      <button class="catalog-tab active" data-tab="perro">🐶 Perros</button>
+      <button class="catalog-tab" data-tab="gato">🐱 Gatos</button>
+    </div>
+
+    <div class="catalog-panel active" id="panel-perro">
+      <div class="brand-grid">
+        <div class="brand-card"><div class="brand-photo">🐾 Foto del producto</div><div class="brand-info"><strong>Purina Pro Plan</strong><span>Adulto / Senior</span><a href="#" class="order-btn" data-product="Purina Pro Plan Adulto/Senior">Pedir por WhatsApp</a></div></div>
+        <div class="brand-card"><div class="brand-photo">🐾 Foto del producto</div><div class="brand-info"><strong>Vital Can Complete</strong><span>Todas las razas</span><a href="#" class="order-btn" data-product="Vital Can Complete">Pedir por WhatsApp</a></div></div>
+        <div class="brand-card"><div class="brand-photo">🐾 Foto del producto</div><div class="brand-info"><strong>Eukanuba</strong><span>Razas grandes</span><a href="#" class="order-btn" data-product="Eukanuba Razas Grandes">Pedir por WhatsApp</a></div></div>
+        <div class="brand-card"><div class="brand-photo">🐾 Foto del producto</div><div class="brand-info"><strong>Bonelo</strong><span>Carne 45%</span><a href="#" class="order-btn" data-product="Bonelo Carne 45%">Pedir por WhatsApp</a></div></div>
+        <div class="brand-card"><div class="brand-photo">🐾 Foto del producto</div><div class="brand-info"><strong>Nutrique</strong><span>Ultra premium</span><a href="#" class="order-btn" data-product="Nutrique Ultra Premium">Pedir por WhatsApp</a></div></div>
+        <div class="brand-card"><div class="brand-photo">🐾 Foto del producto</div><div class="brand-info"><strong>Provet Sport</strong><span>Alta actividad</span><a href="#" class="order-btn" data-product="Provet Sport">Pedir por WhatsApp</a></div></div>
+      </div>
+    </div>
+
+    <div class="catalog-panel" id="panel-gato">
+      <div class="brand-grid">
+        <div class="brand-card"><div class="brand-photo">🐟 Foto del producto</div><div class="brand-info"><strong>Purina Pro Plan Urinary</strong><span>Cuidado urinario</span><a href="#" class="order-btn" data-product="Purina Pro Plan Urinary">Pedir por WhatsApp</a></div></div>
+        <div class="brand-card"><div class="brand-photo">🐟 Foto del producto</div><div class="brand-info"><strong>Whiskas</strong><span>Sabor pescado</span><a href="#" class="order-btn" data-product="Whiskas Sabor Pescado">Pedir por WhatsApp</a></div></div>
+        <div class="brand-card"><div class="brand-photo">🐟 Foto del producto</div><div class="brand-info"><strong>Vital Can Premium</strong><span>Gatos adultos</span><a href="#" class="order-btn" data-product="Vital Can Premium">Pedir por WhatsApp</a></div></div>
+        <div class="brand-card"><div class="brand-photo">🐟 Foto del producto</div><div class="brand-info"><strong>Küme K</strong><span>Nutrición natural</span><a href="#" class="order-btn" data-product="Küme K">Pedir por WhatsApp</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section steps">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">Cómo pedís</span>
+      <h2>Tres pasos, un solo chat</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <h3>Elegís</h3>
+        <p>Marca, tamaño de bolsa y edad de tu mascota. Si no sabés cuál te conviene, lo vemos juntos por WhatsApp.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h3>Confirmás</h3>
+        <p>Te pasamos precio y forma de pago. Sin sorpresas ni que tengas que ir a buscar nada.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h3>Te lo llevamos</h3>
+        <p>Coordinamos el horario y la bolsa llega a tu puerta. Vos no cargás un kilo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="zona">
+  <div class="wrap">
+    <div class="zone-box">
+      <div>
+        <h3>Zona de entrega</h3>
+        <p>Reparto en Villa Elisa y alrededores.</p>
+        <span class="zone-pill">¿Sos de otro barrio? Consultanos igual</span>
+      </div>
+      <a class="btn-primary" href="#" id="wa-zona">📲 Consultar por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="pedir">
+  <div class="wrap">
+    <h2>¿Se está por terminar el alimento?</h2>
+    <p>Mandanos un mensaje ahora y lo coordinamos para hoy o mañana.</p>
+    <a class="btn-primary" href="#" id="wa-final">📲 Escribir por WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong>Forrajería MyF</strong> — Delivery de alimento balanceado para perros y gatos.
+  </div>
+</footer>
+
+<a href="#" class="float-wa" id="wa-float" aria-label="Escribinos por WhatsApp">💬</a>
+
+<script>
+  // ---- WhatsApp: reemplazar por el número real ----
+  const WHATSAPP_NUMBER = "5491124547905";
+  const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola! Quiero hacer un pedido de alimento balanceado 🐾")}`;
+  document.querySelectorAll('#wa-header, #wa-hero, #wa-zona, #wa-final, #wa-float').forEach(el => el.href = waLink);
+
+  // ---- Botones de pedido por producto: arman su propio mensaje ----
+  document.querySelectorAll('.order-btn').forEach(btn => {
+    const producto = btn.dataset.product;
+    btn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hola! Quiero pedir: ${producto}`)}`;
+  });
+
+  // ---- Tabs de catálogo ----
+  const tabs = document.querySelectorAll('.catalog-tab');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.catalog-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
